@@ -1,8 +1,7 @@
 /* ==========================================================================
-   TRIONN.COM DESIGN SYSTEM — NEHA MY CART (LUXURY CYBER & EDITORIAL AESTHETIC)
-   Inspired by Trionn (trionn.com - Awwwards Site of the Day / Studio of the Year)
-   Palette: Pitch Obsidian (#07080B), Electric Volt Lime (#CCFF00), Cyber Cyan (#00F0FF)
-   Typography: Syne (Headings) + Space Grotesk (Telemetry / UI) + Plus Jakarta Sans
+   STOREFRONT DESIGN SYSTEM — NEHA MY CART (LUXURY CYBER & EDITORIAL AESTHETIC)
+   Palette: Pitch Obsidian (#040508), Electric Volt Lime (#CCFF00), Cyber Cyan (#00F0FF)
+   Typography: Bebas Neue / Familjen Grotesk + Martian Mono + Instrument Serif
    ========================================================================== */
 
 :root {
@@ -90,7 +89,7 @@
   --swiper-theme-color: #007aff;
   --swiper-navigation-size: 44px;
 
-  /* Neha My Cart / Trionn Design System Integration */
+  /* Neha My Cart Design System Integration */
   --surface: #0a0b10 !important;
   --surface-variant: #11131a !important;
   --surface-glass: rgba(10, 11, 16, 0.88) !important;
@@ -98,7 +97,7 @@
   --card-border: #434343 !important;
   --card-border-hover: rgba(204, 255, 0, 0.55) !important;
 
-  /* Primary: Trionn Signature Electric Volt Lime */
+  /* Primary: Electric Volt Lime */
   --primary: #CCFF00 !important;
   --primary-hover: #D9FF33 !important;
   --primary-dark: #040508 !important;
@@ -229,12 +228,12 @@ body {
   }
 }
 
-/* Trionn Section Corner Plus Markers */
-.trionn-frame-corner {
+/* Editorial Section Corner Plus Markers */
+.editorial-frame-corner {
   position: relative;
 }
-.trionn-frame-corner::before,
-.trionn-frame-corner::after {
+.editorial-frame-corner::before,
+.editorial-frame-corner::after {
   content: "+";
   position: absolute;
   font-family: var(--pl-mono);
@@ -244,62 +243,13 @@ body {
   pointer-events: none;
   z-index: 4;
 }
-.trionn-frame-corner::before {
+.editorial-frame-corner::before {
   top: var(--pl-corner-plus-offset);
   left: var(--pl-corner-plus-offset);
 }
-.trionn-frame-corner::after {
+.editorial-frame-corner::after {
   bottom: var(--pl-corner-plus-offset);
   right: var(--pl-corner-plus-offset);
-}
-
-/* Custom Trionn Glowing Cursor */
-.trionn-cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 7px;
-  height: 7px;
-  background: #CCFF00;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99999;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 10px #CCFF00;
-  transition: opacity 0.2s ease;
-}
-
-.trionn-cursor-aura {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 36px;
-  height: 36px;
-  border: 1.5px solid rgba(204, 255, 0, 0.6);
-  background: rgba(204, 255, 0, 0.04);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99998;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 20px rgba(204, 255, 0, 0.2);
-  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
-              height 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
-              background 0.25s ease,
-              border-color 0.25s ease;
-}
-
-.trionn-cursor-hover {
-  width: 64px !important;
-  height: 64px !important;
-  background: rgba(204, 255, 0, 0.15) !important;
-  border-color: #CCFF00 !important;
-  box-shadow: 0 0 30px rgba(204, 255, 0, 0.45) !important;
-}
-
-@media (pointer: coarse) {
-  .trionn-cursor-dot, .trionn-cursor-aura {
-    display: none !important;
-  }
 }
 
 /* Scrollbars */
@@ -318,7 +268,7 @@ body {
   background: #CCFF00;
 }
 
-/* 1. Trionn Top Smart App Bar */
+/* 1. Top Smart App Bar */
 .app-banner {
   background: linear-gradient(90deg, #090A10 0%, #121520 50%, #090A10 100%) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -392,7 +342,7 @@ body {
   color: #FFF !important;
 }
 
-/* 2. Trionn Sticky Top Navigation Bar */
+/* 2. Sticky Top Navigation Bar */
 header {
   position: sticky !important;
   top: 0 !important;
@@ -498,7 +448,7 @@ header {
   opacity: 0.3 !important;
 }
 
-/* Search Bar with Trionn High-tech styling */
+/* High-tech Search Bar */
 .header-search {
   flex: 1 !important;
   max-width: 480px !important;
@@ -580,17 +530,19 @@ header {
 }
 
 .icon-btn {
-  position: relative !important;
-  width: 42px !important;
-  height: 42px !important;
-  border-radius: 50% !important;
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
   background: rgba(255, 255, 255, 0.04) !important;
   border: 1px solid rgba(255, 255, 255, 0.09) !important;
   color: #FFF !important;
-  display: flex !important;
+  display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  font-size: 17px !important;
+  font-size: 17px;
+  line-height: 1 !important;
+  flex-shrink: 0 !important;
   cursor: pointer !important;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
@@ -600,6 +552,54 @@ header {
   border-color: #CCFF00 !important;
   transform: translateY(-2px) !important;
   box-shadow: 0 0 18px rgba(204, 255, 0, 0.3) !important;
+}
+
+/* Share Modal Platform Grid & Properly Aligned Buttons */
+.share-platform-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 12px !important;
+  margin-bottom: 20px !important;
+}
+
+.share-platform-btn {
+  width: 100% !important;
+  min-height: 68px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #d8d8d8 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 10px 8px !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.share-platform-btn:hover {
+  background: rgba(204, 255, 0, 0.1) !important;
+  border-color: #CCFF00 !important;
+  color: #CCFF00 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 0 18px rgba(204, 255, 0, 0.25) !important;
+}
+
+.share-platform-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
 }
 
 .badge-count {
@@ -671,8 +671,8 @@ header {
   50% { opacity: 1; transform: scale(1.2); }
 }
 
-/* Kinetic Marquee Ticker (Trionn Hallmark) */
-.trionn-marquee-wrap {
+/* Kinetic Marquee Ticker */
+.marquee-wrap {
   width: 100% !important;
   background: #000 !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -683,13 +683,13 @@ header {
   z-index: 10 !important;
 }
 
-.trionn-marquee-track {
+.marquee-track {
   display: inline-flex !important;
   align-items: center !important;
   animation: marqueeScroll 25s linear infinite !important;
 }
 
-.trionn-marquee-item {
+.marquee-item {
   font-family: 'Space Grotesk', sans-serif !important;
   font-size: 11px !important;
   font-weight: 700 !important;
@@ -702,12 +702,12 @@ header {
   gap: 16px !important;
 }
 
-.trionn-marquee-item .highlight {
+.marquee-item .highlight {
   color: #CCFF00 !important;
   text-shadow: 0 0 10px rgba(204, 255, 0, 0.4) !important;
 }
 
-.trionn-marquee-item .dot {
+.marquee-item .dot {
   width: 4px !important;
   height: 4px !important;
   border-radius: 50% !important;
@@ -742,7 +742,7 @@ header {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Trionn Section Index Badge */
+/* Section Index Badge */
 .section-indexer {
   font-family: 'Space Grotesk', sans-serif !important;
   font-size: 11px !important;
@@ -804,7 +804,7 @@ header {
 }
 
 .hero-content,
-.trionn-editorial-stack {
+.editorial-stack {
   position: relative !important;
   z-index: 1 !important;
   text-rendering: optimizelegibility;
@@ -1039,7 +1039,7 @@ header {
   box-shadow: 0 0 15px rgba(0, 240, 255, 0.25) !important;
 }
 
-/* Product Grid & Cards (Trionn Magnetic & Glow Aesthetics) */
+/* Product Grid & Cards (Magnetic & Glow Aesthetics) */
 .product-grid {
   display: grid !important;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important;
@@ -1273,9 +1273,63 @@ header {
 }
 
 .card-actions {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
   gap: 8px !important;
+  margin-top: auto !important;
+}
+
+.card-actions .btn-add {
+  flex: 1 1 100% !important;
+  height: 40px !important;
+  padding: 0 14px !important;
+  border-radius: 10px !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  background: rgba(204, 255, 0, 0.14) !important;
+  border: 1px solid rgba(204, 255, 0, 0.45) !important;
+  color: #CCFF00 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.card-actions .btn-add:hover {
+  background: #CCFF00 !important;
+  color: #07080B !important;
+  box-shadow: 0 0 18px rgba(204, 255, 0, 0.4) !important;
+}
+
+.card-actions .btn-card-alert {
+  flex: 1 1 auto !important;
+  height: 36px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  line-height: 1 !important;
+  background: rgba(255, 184, 0, 0.1) !important;
+  border: 1px solid rgba(255, 184, 0, 0.35) !important;
+  color: #FFB800 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.card-actions .btn-card-alert:hover {
+  background: rgba(255, 184, 0, 0.22) !important;
+  border-color: #FFB800 !important;
 }
 
 .btn-card-add {
@@ -1320,26 +1374,98 @@ header {
   box-shadow: 0 0 18px rgba(204, 255, 0, 0.4) !important;
 }
 
+.card-actions .btn-card-3d,
 .btn-card-3d {
-  grid-column: span 2 !important;
+  flex: 0 0 auto !important;
+  min-width: 52px !important;
+  height: 36px !important;
   font-family: 'Space Grotesk', sans-serif !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   font-size: 11px !important;
   letter-spacing: 0.04em !important;
-  padding: 7px 0 !important;
+  padding: 0 12px !important;
   border-radius: 8px !important;
-  background: rgba(255, 255, 255, 0.03) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  color: #8F9CAE !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #d8d8d8 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  line-height: 1 !important;
   cursor: pointer !important;
   transition: all 0.2s ease !important;
-  margin-top: 4px !important;
+  margin-top: 0 !important;
 }
 
+.card-actions .btn-card-3d:hover,
 .btn-card-3d:hover {
-  color: #FFF !important;
-  border-color: rgba(255, 255, 255, 0.18) !important;
-  background: rgba(255, 255, 255, 0.08) !important;
+  color: #00F0FF !important;
+  border-color: rgba(0, 240, 255, 0.5) !important;
+  background: rgba(0, 240, 255, 0.1) !important;
+}
+
+.card-actions .btn-card-share,
+.btn-card-share {
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #d8d8d8 !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.card-actions .btn-card-share:hover,
+.btn-card-share:hover {
+  color: #CCFF00 !important;
+  border-color: #CCFF00 !important;
+  background: rgba(204, 255, 0, 0.12) !important;
+}
+
+.modal-footer {
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+
+.modal-footer .btn-card-share {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: 40px !important;
+  padding: 0 14px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+.modal-footer .btn-card-3d,
+.modal-footer .btn-card-alert {
+  height: 40px !important;
+  padding: 0 14px !important;
+  font-size: 12px !important;
+  flex: 0 0 auto !important;
+}
+
+.modal-footer .btn-add {
+  flex: 1 1 auto !important;
+  min-width: 140px !important;
+  height: 40px !important;
+  padding: 0 18px !important;
+  border-radius: 10px !important;
+  background: #CCFF00 !important;
+  color: #07080B !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
 }
 
 /* Cart Layout & Summary */
@@ -1502,7 +1628,7 @@ header {
   transform: translateY(-2px) !important;
 }
 
-/* Order Tracking Telemetry Dashboard (Trionn Mission Control) */
+/* Order Tracking Telemetry Dashboard (Mission Control) */
 .tracking-dashboard {
   background: #0D0E15 !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -1785,119 +1911,5 @@ header {
   .hero-title { font-size: 28px !important; }
   .hero-actions { flex-direction: column !important; width: 100% !important; }
   .btn-hero-primary, .btn-hero-secondary { width: 100% !important; text-align: center !important; }
-}
-
-/* Persistent Sorting Floating Action Button in the Product Grid */
-.persistent-sort-fab {
-  position: fixed !important;
-  bottom: 88px !important;
-  right: 28px !important;
-  z-index: 980 !important;
-  background: rgba(13, 14, 21, 0.94) !important;
-  border: 1.5px solid #CCFF00 !important;
-  border-radius: 9999px !important;
-  padding: 8px 18px 8px 10px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-  cursor: pointer !important;
-  color: #FFF !important;
-  font-family: 'Space Grotesk', sans-serif !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), 0 0 20px rgba(204, 255, 0, 0.3) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), 
-              box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), 
-              border-color 0.3s ease, 
-              background 0.3s ease !important;
-  user-select: none !important;
-}
-
-.persistent-sort-fab:hover {
-  transform: translateY(-4px) scale(1.04) !important;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85), 0 0 30px rgba(204, 255, 0, 0.5) !important;
-  background: #0E1019 !important;
-  border-color: #D9FF33 !important;
-}
-
-.persistent-sort-fab:active {
-  transform: translateY(-1px) scale(0.98) !important;
-}
-
-.sort-fab-icon-wrap {
-  width: 34px !important;
-  height: 34px !important;
-  border-radius: 50% !important;
-  background: #CCFF00 !important;
-  color: #07080B !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  font-size: 14px !important;
-  font-weight: 800 !important;
-  box-shadow: 0 0 10px rgba(204, 255, 0, 0.4) !important;
-  transition: transform 0.25s ease !important;
-}
-
-.persistent-sort-fab:hover .sort-fab-icon-wrap {
-  transform: rotate(15deg) scale(1.1) !important;
-}
-
-.sort-fab-label-group {
-  display: flex !important;
-  flex-direction: column !important;
-  text-align: left !important;
-}
-
-.sort-fab-current {
-  font-family: 'Space Grotesk', sans-serif !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  color: #FFF !important;
-  line-height: 1.2 !important;
-  letter-spacing: 0.02em !important;
-}
-
-.sort-fab-sub {
-  font-family: 'Space Grotesk', sans-serif !important;
-  font-size: 10px !important;
-  font-weight: 700 !important;
-  color: #CCFF00 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.08em !important;
-  margin-top: 2px !important;
-}
-
-.persistent-sort-fab.active-newest {
-  border-color: #00F0FF !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), 0 0 20px rgba(0, 240, 255, 0.3) !important;
-}
-
-.persistent-sort-fab.active-newest .sort-fab-icon-wrap {
-  background: #00F0FF !important;
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.4) !important;
-}
-
-.persistent-sort-fab.active-newest .sort-fab-sub {
-  color: #00F0FF !important;
-}
-
-@media (max-width: 768px) {
-  .persistent-sort-fab {
-    bottom: 74px !important;
-    right: 16px !important;
-    padding: 7px 14px 7px 8px !important;
-  }
-  .sort-fab-icon-wrap {
-    width: 28px !important;
-    height: 28px !important;
-    font-size: 12px !important;
-  }
-  .sort-fab-current {
-    font-size: 11px !important;
-  }
-  .sort-fab-sub {
-    font-size: 9px !important;
-  }
 }
 

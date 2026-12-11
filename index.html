@@ -1236,14 +1236,10 @@
       .card-img-wrapper { height: 180px; }
     }
   </style>
-  <!-- TRIONN.COM DESIGN SYSTEM STYLESHEET -->
-  <link rel="stylesheet" href="trionn.css">
+  <!-- STOREFRONT DESIGN SYSTEM STYLESHEET -->
+  <link rel="stylesheet" href="storefront.css">
 </head>
 <body>
-
-  <!-- Trionn Luminous Cursor Elements (Active on desktop pointer: fine) -->
-  <div id="trionnCursorDot" class="trionn-cursor-dot"></div>
-  <div id="trionnCursorAura" class="trionn-cursor-aura"></div>
 
   <!-- 1. Top Smart App Banner -->
   <div class="app-banner" id="appBanner">
@@ -1318,8 +1314,8 @@
           ⚙️
         </button>
 
-        <!-- TRIONN Audio Atmosphere Equalizer -->
-        <div class="sound-wave-btn" id="soundWaveBtn" onclick="toggleTrionnSound()" title="TRIONN Audio Atmosphere (Ambient Frequency)">
+        <!-- Audio Atmosphere Equalizer -->
+        <div class="sound-wave-btn" id="soundWaveBtn" onclick="toggleAmbientSound()" title="Audio Atmosphere (Ambient Frequency)">
           <div class="sound-bar"></div>
           <div class="sound-bar"></div>
           <div class="sound-bar"></div>
@@ -1337,13 +1333,13 @@
     </div>
   </header>
 
-  <!-- Trionn Kinetic Marquee Ribbon -->
-  <div class="trionn-marquee-wrap">
-    <div class="trionn-marquee-track">
-      <div class="trionn-marquee-item">
-        <span class="highlight">⚡ TRIONN ENGINE ACTIVATED</span>
+  <!-- Kinetic Marquee Ribbon -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item">
+        <span class="highlight">⚡ STORE ENGINE ACTIVATED</span>
         <span class="dot"></span>
-        <span>AWARD-WINNING LUXURY STOREFRONT</span>
+        <span>CURATED LUXURY STOREFRONT</span>
         <span class="dot"></span>
         <span class="highlight">3D IMMERSIVE AR CATALOG</span>
         <span class="dot"></span>
@@ -1354,10 +1350,10 @@
         <span>CURATED FOR VISIONARIES</span>
         <span class="dot"></span>
       </div>
-      <div class="trionn-marquee-item">
-        <span class="highlight">⚡ TRIONN ENGINE ACTIVATED</span>
+      <div class="marquee-item">
+        <span class="highlight">⚡ STORE ENGINE ACTIVATED</span>
         <span class="dot"></span>
-        <span>AWARD-WINNING LUXURY STOREFRONT</span>
+        <span>CURATED LUXURY STOREFRONT</span>
         <span class="dot"></span>
         <span class="highlight">3D IMMERSIVE AR CATALOG</span>
         <span class="dot"></span>
@@ -1428,15 +1424,6 @@
       <div class="product-grid" id="productGrid">
         <!-- Injected via JavaScript -->
       </div>
-
-      <!-- Persistent Sorting Floating Action Button in the product grid -->
-      <button id="persistentSortFab" class="persistent-sort-fab" onclick="toggleQuickSort()" title="Quick toggle between 'Price: Low to High' and 'Newest Arrivals'">
-        <div class="sort-fab-icon-wrap" id="sortFabIcon">💰↑</div>
-        <div class="sort-fab-label-group">
-          <span class="sort-fab-current" id="sortFabCurrentLabel">Price: Low to High</span>
-          <span class="sort-fab-sub" id="sortFabSubLabel">Tap for Newest Arrivals</span>
-        </div>
-      </button>
     </div>
 
     <!-- ==============================================
@@ -2238,24 +2225,30 @@
           Share this deal with friends & family on social media.
         </p>
 
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px;">
-          <button class="icon-btn" style="width: 100%; height: 50px; flex-direction: column; font-size: 11px; gap: 4px;" onclick="shareToPlatform('whatsapp')">
-            <span style="font-size: 18px;">💬</span> WhatsApp
+        <div class="share-platform-grid">
+          <button class="share-platform-btn" onclick="shareToPlatform('whatsapp')">
+            <span class="share-platform-icon">💬</span>
+            <span>WhatsApp</span>
           </button>
-          <button class="icon-btn" style="width: 100%; height: 50px; flex-direction: column; font-size: 11px; gap: 4px;" onclick="shareToPlatform('telegram')">
-            <span style="font-size: 18px;">✈️</span> Telegram
+          <button class="share-platform-btn" onclick="shareToPlatform('telegram')">
+            <span class="share-platform-icon">✈️</span>
+            <span>Telegram</span>
           </button>
-          <button class="icon-btn" style="width: 100%; height: 50px; flex-direction: column; font-size: 11px; gap: 4px;" onclick="shareToPlatform('twitter')">
-            <span style="font-size: 18px;">🐦</span> Twitter/X
+          <button class="share-platform-btn" onclick="shareToPlatform('twitter')">
+            <span class="share-platform-icon">🐦</span>
+            <span>Twitter/X</span>
           </button>
-          <button class="icon-btn" style="width: 100%; height: 50px; flex-direction: column; font-size: 11px; gap: 4px;" onclick="shareToPlatform('facebook')">
-            <span style="font-size: 18px;">📘</span> Facebook
+          <button class="share-platform-btn" onclick="shareToPlatform('facebook')">
+            <span class="share-platform-icon">📘</span>
+            <span>Facebook</span>
           </button>
-          <button class="icon-btn" style="width: 100%; height: 50px; flex-direction: column; font-size: 11px; gap: 4px;" onclick="shareToPlatform('email')">
-            <span style="font-size: 18px;">✉️</span> Email
+          <button class="share-platform-btn" onclick="shareToPlatform('email')">
+            <span class="share-platform-icon">✉️</span>
+            <span>Email</span>
           </button>
-          <button class="icon-btn" style="width: 100%; height: 50px; flex-direction: column; font-size: 11px; gap: 4px;" onclick="copyShareLink()">
-            <span style="font-size: 18px;">📋</span> Copy Link
+          <button class="share-platform-btn" onclick="copyShareLink()">
+            <span class="share-platform-icon">📋</span>
+            <span>Copy Link</span>
           </button>
         </div>
 
@@ -2921,11 +2914,6 @@
       if (tabId === 'favorites') renderFavorites();
       if (tabId === 'tracking') renderTracking();
       if (tabId === 'cart') renderCart();
-
-      const fab = document.getElementById('persistentSortFab');
-      if (fab) {
-        fab.style.display = (tabId === 'shop') ? 'inline-flex' : 'none';
-      }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -4723,50 +4711,8 @@
       renderProducts();
     }
 
-    function updateSortFabUI() {
-      const fab = document.getElementById('persistentSortFab');
-      const icon = document.getElementById('sortFabIcon');
-      const curLabel = document.getElementById('sortFabCurrentLabel');
-      const subLabel = document.getElementById('sortFabSubLabel');
-      if (!fab || !icon || !curLabel || !subLabel) return;
-
-      if (state.sortOrder === 'newest') {
-        icon.textContent = '✨';
-        curLabel.textContent = 'Newest Arrivals';
-        subLabel.textContent = 'Tap for Price: Low to High';
-        fab.classList.add('active-newest');
-        fab.classList.remove('active-price');
-      } else if (state.sortOrder === 'price-asc') {
-        icon.textContent = '💰↑';
-        curLabel.textContent = 'Price: Low to High';
-        subLabel.textContent = 'Tap for Newest Arrivals';
-        fab.classList.add('active-price');
-        fab.classList.remove('active-newest');
-      } else {
-        icon.textContent = '🏷️';
-        curLabel.textContent = 'Sort: Low to High';
-        subLabel.textContent = 'Tap for Newest Arrivals';
-        fab.classList.remove('active-price');
-        fab.classList.remove('active-newest');
-      }
-    }
-
-    function toggleQuickSort() {
-      if (state.sortOrder === 'price-asc') {
-        state.sortOrder = 'newest';
-      } else {
-        state.sortOrder = 'price-asc';
-      }
-      const select = document.getElementById('sortDropdown');
-      if (select) select.value = state.sortOrder;
-      updateSortFabUI();
-      renderProducts();
-      showToast(`Sorted: ${state.sortOrder === 'newest' ? 'Newest Arrivals' : 'Price: Low to High'}`, '⚡');
-    }
-
     function applyFilters() {
       state.sortOrder = document.getElementById('sortDropdown').value;
-      updateSortFabUI();
       renderProducts();
     }
 
@@ -4776,7 +4722,6 @@
       state.onlyFastDelivery = false;
       state.sortOrder = "relevance";
       document.getElementById('sortDropdown').value = "relevance";
-      updateSortFabUI();
       document.getElementById('globalSearchInput').value = "";
       document.getElementById('searchClearBtn').style.display = "none";
       const btn = document.getElementById('fastDeliveryToggleBtn');
@@ -4836,96 +4781,54 @@
     }
 
     // ==============================================
-    // TRIONN INTERACTIVE SUITE (Awwwards Style Engine)
+    // INTERACTIVE AUDIO ATMOSPHERE SUITE
     // ==============================================
-    let trionnAudioCtx = null;
-    let trionnOscillator = null;
-    let trionnGainNode = null;
-    let trionnSoundPlaying = false;
+    let ambientAudioCtx = null;
+    let ambientOscillator = null;
+    let ambientGainNode = null;
+    let ambientSoundPlaying = false;
 
-    function toggleTrionnSound() {
+    function toggleAmbientSound() {
       const btn = document.getElementById('soundWaveBtn');
       if (!btn) return;
 
-      if (!trionnSoundPlaying) {
+      if (!ambientSoundPlaying) {
         try {
           const AudioContext = window.AudioContext || window.webkitAudioContext;
           if (AudioContext) {
-            if (!trionnAudioCtx) {
-              trionnAudioCtx = new AudioContext();
+            if (!ambientAudioCtx) {
+              ambientAudioCtx = new AudioContext();
             }
-            if (trionnAudioCtx.state === 'suspended') {
-              trionnAudioCtx.resume();
+            if (ambientAudioCtx.state === 'suspended') {
+              ambientAudioCtx.resume();
             }
-            trionnOscillator = trionnAudioCtx.createOscillator();
-            trionnGainNode = trionnAudioCtx.createGain();
-            trionnOscillator.type = 'sine';
-            trionnOscillator.frequency.setValueAtTime(432, trionnAudioCtx.currentTime); // Harmonic ambient tone
-            trionnGainNode.gain.setValueAtTime(0.015, trionnAudioCtx.currentTime); // Ultra-gentle luxury ambience
-            trionnOscillator.connect(trionnGainNode);
-            trionnGainNode.connect(trionnAudioCtx.destination);
-            trionnOscillator.start();
+            ambientOscillator = ambientAudioCtx.createOscillator();
+            ambientGainNode = ambientAudioCtx.createGain();
+            ambientOscillator.type = 'sine';
+            ambientOscillator.frequency.setValueAtTime(432, ambientAudioCtx.currentTime); // Harmonic ambient tone
+            ambientGainNode.gain.setValueAtTime(0.015, ambientAudioCtx.currentTime); // Ultra-gentle luxury ambience
+            ambientOscillator.connect(ambientGainNode);
+            ambientGainNode.connect(ambientAudioCtx.destination);
+            ambientOscillator.start();
           }
         } catch (e) {
           console.log('Audio init on interaction:', e);
         }
         btn.classList.remove('sound-muted');
-        trionnSoundPlaying = true;
-        showToast('TRIONN Cyber Atmosphere: Unmuted 🔊', '⚡');
+        ambientSoundPlaying = true;
+        showToast('Cyber Atmosphere: Unmuted 🔊', '⚡');
       } else {
-        if (trionnOscillator) {
+        if (ambientOscillator) {
           try {
-            trionnOscillator.stop();
-            trionnOscillator.disconnect();
+            ambientOscillator.stop();
+            ambientOscillator.disconnect();
           } catch (e) {}
-          trionnOscillator = null;
+          ambientOscillator = null;
         }
         btn.classList.add('sound-muted');
-        trionnSoundPlaying = false;
-        showToast('TRIONN Atmosphere: Muted 🔇', '🎵');
+        ambientSoundPlaying = false;
+        showToast('Cyber Atmosphere: Muted 🔇', '🎵');
       }
-    }
-
-    function initTrionnCursor() {
-      const dot = document.getElementById('trionnCursorDot');
-      const aura = document.getElementById('trionnCursorAura');
-      if (!dot || !aura || window.matchMedia('(pointer: coarse)').matches) return;
-
-      let mouseX = -100;
-      let mouseY = -100;
-      let auraX = -100;
-      let auraY = -100;
-
-      window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        dot.style.left = mouseX + 'px';
-        dot.style.top = mouseY + 'px';
-      }, { passive: true });
-
-      function renderCursor() {
-        auraX += (mouseX - auraX) * 0.18;
-        auraY += (mouseY - auraY) * 0.18;
-        aura.style.left = auraX + 'px';
-        aura.style.top = auraY + 'px';
-        requestAnimationFrame(renderCursor);
-      }
-      requestAnimationFrame(renderCursor);
-
-      // Magnetic hover states on interactive elements
-      document.body.addEventListener('mouseover', (e) => {
-        const target = e.target;
-        if (target.closest('button, a, .card, .icon-btn, .cat-chip, input, select, .user-profile-btn, .sound-wave-btn')) {
-          aura.classList.add('trionn-cursor-hover');
-        }
-      });
-
-      document.body.addEventListener('mouseout', (e) => {
-        const target = e.target;
-        if (target.closest('button, a, .card, .icon-btn, .cat-chip, input, select, .user-profile-btn, .sound-wave-btn')) {
-          aura.classList.remove('trionn-cursor-hover');
-        }
-      });
     }
 
     // ==============================================
@@ -4933,10 +4836,8 @@
     // ==============================================
     updateUserUI();
     updateBadges();
-    updateSortFabUI();
     renderProducts();
     handleRouting();
-    initTrionnCursor();
   </script>
 </body>
 </html>

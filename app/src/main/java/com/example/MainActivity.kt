@@ -558,8 +558,7 @@ class MainActivity : ComponentActivity() {
                                     onShareProduct = { product -> activeShareProduct = product },
                                     onSetPriceAlert = { product -> activePriceAlertProduct = product },
                                     onOpenQrScanner = { showQrScanner = true },
-                                    onOpenOrderHistoryModal = { showOrderHistoryModal = true },
-                                    onToggleQuickSort = viewModel::toggleQuickSort
+                                    onOpenOrderHistoryModal = { showOrderHistoryModal = true }
                                 )
                             }
                             AppNavTab.RECOMMENDATIONS -> {

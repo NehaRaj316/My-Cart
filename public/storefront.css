@@ -1081,14 +1081,17 @@ header {
   cursor: pointer !important;
 }
 
-.product-img {
+.product-img,
+.card-img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
+  display: block !important;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-.card:hover .product-img {
+.card:hover .product-img,
+.card:hover .card-img {
   transform: scale(1.06) !important;
 }
 
@@ -1199,6 +1202,19 @@ header {
 
 .product-title:hover {
   color: #CCFF00 !important;
+}
+
+.product-desc {
+  font-family: var(--font-familjen), sans-serif !important;
+  font-size: 13px !important;
+  color: #9c9c9c !important;
+  line-height: 1.45 !important;
+  margin-bottom: 12px !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  flex: 1 !important;
 }
 
 .rating-row {
@@ -1733,13 +1749,15 @@ header {
 }
 
 /* Modals (3D, QR, Detail, Reviews, Orders, Settings) */
-.modal-backdrop {
+.modal-backdrop,
+.modal-overlay {
   background: rgba(4, 5, 8, 0.88) !important;
   backdrop-filter: blur(20px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
 }
 
-.modal-sheet {
+.modal-sheet,
+.modal-box {
   background: #0D0E15 !important;
   border: 1px solid rgba(255, 255, 255, 0.15) !important;
   border-radius: 22px !important;

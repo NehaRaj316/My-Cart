@@ -1831,8 +1831,9 @@
         <button class="modal-close-btn" onclick="closeDetailModal()">✕</button>
       </div>
       <div class="modal-body">
-        <div style="width: 100%; height: 220px; background: var(--surface-variant); border-radius: 14px; overflow: hidden; margin-bottom: 16px; display: flex; align-items: center; justify-content: center;">
-          <img id="detailModalImg" src="" style="width: 100%; height: 100%; object-fit: cover;">
+        <div style="width: 100%; height: 220px; background: var(--surface-variant); border-radius: 14px; overflow: hidden; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; position: relative;">
+          <img id="detailModalImg" src="" alt="Product preview" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; document.getElementById('detailModalFallback').style.display='flex';">
+          <div id="detailModalFallback" class="img-fallback-icon" style="display:none; align-items:center; justify-content:center; width:100%; height:100%;">🛍️</div>
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
@@ -2827,8 +2828,6 @@
         filtered.sort((a, b) => PRODUCTS.indexOf(b) - PRODUCTS.indexOf(a));
       }
 
-      updateSortFabUI();
-
       document.getElementById('productResultsCount').textContent = `Showing ${filtered.length} products`;
 
       if (filtered.length === 0) {
@@ -3081,25 +3080,38 @@
           </div>
         `;
       } else {
-        grid.innerHTML = favProducts.map(p => `
+        grid.innerHTML = favProducts.map(p => {
+          const imgContent = p.img
+            ? `<img src="${p.img}" class="card-img" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+               <div class="img-fallback-icon" style="display:none;">${p.icon}</div>`
+            : `<div class="img-fallback-icon">${p.icon}</div>`;
+          return `
           <div class="card">
             <div class="card-img-wrapper" onclick="openDetailModal('${p.id}')">
-              ${p.img ? `<img src="${p.img}" class="card-img" alt="${p.name}">` : `<div class="img-fallback-icon">${p.icon}</div>`}
+              ${imgContent}
               <button class="btn-wishlist active" onclick="event.stopPropagation(); toggleWishlist('${p.id}')">❤️</button>
             </div>
             <div class="category-label">${p.category}</div>
             <div class="product-title" onclick="openDetailModal('${p.id}')">${p.name}</div>
+            <div class="product-desc">${p.desc}</div>
+            <div class="rating-row">
+              <span class="rating-stars">★ ${p.rating}</span>
+              <span class="review-count">(${p.reviews} reviews)</span>
+            </div>
             <div class="price-row">
               <span class="price-inr">₹${p.price.toLocaleString('en-IN')}</span>
               <span class="orig-price">₹${p.origPrice.toLocaleString('en-IN')}</span>
+              <span class="discount-tag">${p.discount}% OFF</span>
             </div>
             <div class="card-actions">
               <button class="btn-add" onclick="addToCart('${p.id}')">Add to Cart 🛒</button>
               <button class="btn-card-alert" onclick="openPriceAlertModal('${p.id}')" title="Set Price Alert">🔔 Alert</button>
               <button class="btn-card-3d" onclick="open3DModal('${p.id}')">3D</button>
+              <button class="btn-card-share" onclick="openShareModal('${p.id}')" title="Share Product">🔗</button>
             </div>
           </div>
-        `).join('');
+        `;
+        }).join('');
       }
 
       renderSimilarSuggestions(favProducts);
@@ -3129,14 +3141,19 @@
 
       container.innerHTML = similar.map(s => {
         const p = s.product;
+        const imgContent = p.img
+          ? `<img src="${p.img}" class="card-img" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+             <div class="img-fallback-icon" style="display:none;">${p.icon}</div>`
+          : `<div class="img-fallback-icon">${p.icon}</div>`;
         return `
           <div class="card" style="border-color: rgba(79, 70, 229, 0.25);">
-            <div class="badge-top-left" style="background: var(--primary);">✨ ${s.score}% MATCH</div>
+            <div class="badge-top-left" style="background: var(--primary); color: #07080B;">✨ ${s.score}% MATCH</div>
             <div class="card-img-wrapper" onclick="openDetailModal('${p.id}')" style="margin-top: 24px;">
-              ${p.img ? `<img src="${p.img}" class="card-img" alt="${p.name}">` : `<div class="img-fallback-icon">${p.icon}</div>`}
+              ${imgContent}
             </div>
-            <div style="font-size: 11px; color: var(--accent-dark); font-weight: 700; margin-bottom: 2px;">${s.reason}</div>
+            <div style="font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 2px;">${s.reason}</div>
             <div class="product-title" onclick="openDetailModal('${p.id}')">${p.name}</div>
+            <div class="product-desc">${p.desc}</div>
             <div class="price-row">
               <span class="price-inr">₹${p.price.toLocaleString('en-IN')}</span>
               <span class="discount-tag">${p.discount}% OFF</span>
@@ -3144,6 +3161,7 @@
             <div class="card-actions">
               <button class="btn-add" onclick="addToCart('${p.id}')">Add to Cart 🛒</button>
               <button class="btn-card-3d" onclick="open3DModal('${p.id}')">3D</button>
+              <button class="btn-card-share" onclick="openShareModal('${p.id}')" title="Share Product">🔗</button>
             </div>
           </div>
         `;
@@ -3185,23 +3203,34 @@
 
       grid.innerHTML = scored.map(s => {
         const p = s.product;
+        const imgContent = p.img
+          ? `<img src="${p.img}" class="card-img" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+             <div class="img-fallback-icon" style="display:none;">${p.icon}</div>`
+          : `<div class="img-fallback-icon">${p.icon}</div>`;
         return `
           <div class="card">
-            <div class="badge-top-left" style="background: #10B981;">⚡ ${s.affinity}% AFFINITY</div>
+            <div class="badge-top-left" style="background: #10B981; color: #07080B;">⚡ ${s.affinity}% AFFINITY</div>
             <div class="card-img-wrapper" onclick="openDetailModal('${p.id}')" style="margin-top: 24px;">
-              ${p.img ? `<img src="${p.img}" class="card-img" alt="${p.name}">` : `<div class="img-fallback-icon">${p.icon}</div>`}
+              ${imgContent}
               <div class="badge-3d-tag" onclick="event.stopPropagation(); open3DModal('${p.id}')">3D VIEW</div>
             </div>
             <div style="font-size: 11px; color: var(--primary); font-weight: 700; margin-bottom: 4px;">${s.reason}</div>
             <div class="product-title" onclick="openDetailModal('${p.id}')">${p.name}</div>
+            <div class="product-desc">${p.desc}</div>
+            <div class="rating-row">
+              <span class="rating-stars">★ ${p.rating}</span>
+              <span class="review-count">(${p.reviews} reviews)</span>
+            </div>
             <div class="price-row">
               <span class="price-inr">₹${p.price.toLocaleString('en-IN')}</span>
               <span class="orig-price">₹${p.origPrice.toLocaleString('en-IN')}</span>
+              <span class="discount-tag">${p.discount}% OFF</span>
             </div>
             <div class="card-actions">
               <button class="btn-add" onclick="addToCart('${p.id}')">Add to Cart 🛒</button>
               <button class="btn-card-alert" onclick="openPriceAlertModal('${p.id}')" title="Set Price Alert">🔔 Alert</button>
               <button class="btn-card-3d" onclick="open3DModal('${p.id}')">3D</button>
+              <button class="btn-card-share" onclick="openShareModal('${p.id}')" title="Share Product">🔗</button>
             </div>
           </div>
         `;
@@ -3610,11 +3639,16 @@
       document.getElementById('detailModalDescription').textContent = p.desc;
 
       const img = document.getElementById('detailModalImg');
+      const fallback = document.getElementById('detailModalFallback');
+      if (fallback) fallback.textContent = p.icon || '🛍️';
       if (p.img) {
         img.src = p.img;
+        img.alt = p.name;
         img.style.display = 'block';
+        if (fallback) fallback.style.display = 'none';
       } else {
         img.style.display = 'none';
+        if (fallback) fallback.style.display = 'flex';
       }
 
       const specsContainer = document.getElementById('detailModalSpecs');
